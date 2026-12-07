@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krillion Classroom</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101525;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+main {
+  max-width: 500px;
+  margin: 35px auto;
+}
+h1 { font-size: 38px; color: #75d9ff; }
+.card {
+  background: #202c43;
+  border-radius: 16px;
+  padding: 22px;
+  margin: 16px 0;
+}
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+}
+input { background: #f1f4fa; color: #111; }
+button {
+  background: #55bde9;
+  color: #101525;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #91ddff; }
+.game { background: #303e59; color: white; }
+#status { color: #a9e8ff; min-height: 45px; }
+small { color: #aebbd0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>KRILLION</h1>
+  <p>CLASSROOM EDITION</p>
+
+  <section class="card">
+    <h2>Welcome!</h2>
+    <p>Choose your player name</p>
+    <input id="player" maxlength="18"
+      placeholder="Enter your name">
+    <button onclick="saveName()">Continue</button>
+    <p id="welcome"></p>
+  </section>
+
+  <section class="card">
+    <h2>Play a game</h2>
+    <button class="game" onclick="chooseGame('Puffer Party')">
+      🐡 Puffer Party
+    </button>
+    <button class="game" onclick="chooseGame('Daily Dive')">
+      🌊 Daily Dive
+    </button>
+    <p id="selected">Choose your game!</p>
+  </section>
+
+  <section class="card">
+    <h2>Multiplayer</h2>
+    <button onclick="createRoom()">Create Room</button>
+    <p id="room"></p>
+    <input id="roomInput" maxlength="6"
+      placeholder="Enter room code">
+    <button onclick="joinRoom()">Join Room</button>
+  </section>
+
+  <p id="status">Ready to play?</p>
+  <small>Krillion Classroom • Independent project</small>
+</main>
+
+<script>
+let playerName = "";
+let gameName = "";
+
+function saveName() {
+  const name = document.getElementById("player").value.trim();
+  if (!name) {
+    document.getElementById("welcome").textContent =
+      "Please enter a name first!";
+    return;
+  }
+  playerName = name;
+  document.getElementById("welcome").textContent =
+    "Welcome, " + playerName + "!";
+}
+
+function chooseGame(game) {
+  gameName = game;
+  document.getElementById("selected").textContent =
+    "Selected: " + gameName;
+}
+
+function createRoom() {
+  if (!playerName || !gameName) {
+    document.getElementById("status").textContent =
+      "Choose a name and a game first!";
+    return;
+  }
+  document.getElementById("status").textContent =
+    "Room interface ready. Online hosting is not connected yet.";
+  document.getElementById("room").textContent =
+    "Demo room — online multiplayer coming soon!";
+}
+
+function joinRoom() {
+  const code = document.getElementById("roomInput").value.trim();
+  document.getElementById("status").textContent =
+    code ? "Room codes will work once online multiplayer is connected."
+         : "Enter a room code first!";
+}
+</script>
+</body>
+</html>
